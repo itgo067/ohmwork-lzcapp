@@ -1,0 +1,18 @@
+package: cloud.lazycat.app.ohmwork
+version: "0.2.1"
+name: Ohmwork 电路学堂
+description: 交互式电子电路学堂：每个概念配一个能拖、能调、会动的小实验。从电压电流讲到传感器、射频和 PCB 设计。学习进度保存在微服上，按账户跨设备同步。
+author: linjiejim
+license: MIT
+homepage: https://github.com/linjiejim/ohmwork
+min_os_version: "1.5.0"
+locales:
+  zh-CN:
+    name: Ohmwork 电路学堂
+    description: 交互式电子电路学堂：每个概念配一个能拖、能调、会动的小实验。从电压电流讲到传感器、射频和 PCB 设计。学习进度保存在微服上，按账户跨设备同步。
+  en-US:
+    name: Ohmwork
+    description: Interactive electronics schoolhouse where every concept comes with a simulation you can tweak. Learning progress is stored on your box and synced per account across devices.
+permissions:
+  required: []
+  optional: []

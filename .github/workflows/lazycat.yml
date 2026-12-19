@@ -1,0 +1,36 @@
+name: LazyCat LPK
+
+on:
+  schedule:
+    # 每周六 07:23 UTC 检查镜像新版本（紧跟 fork 的 auto-update 之后）
+    - cron: '23 7 * * 6'
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '显式版本（留空则按镜像最新 semver）'
+        required: false
+        default: ''
+        type: string
+      operation:
+        description: 'check / build / publish-official'
+        required: false
+        default: 'auto'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  lazycat:
+    uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
+    with:
+      config: .github/lazycat-action.yml
+      keep-alive: false
+      operation: ${{ inputs.operation || 'auto' }}
+      version: ${{ inputs.version || '' }}
+    secrets:
+      LZC_API_TOKEN: ${{ secrets.LZC_API_TOKEN }}

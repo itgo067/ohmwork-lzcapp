@@ -1,0 +1,22 @@
+application:
+  subdomain: ohmwork
+  multi_instance: false
+  routes:
+    - /=http://web:80/
+
+services:
+  web:
+    # upstream: ghcr.io/itgo067/ohmwork:0.2.1
+    # 这行由 lazycat-github-action 按 package.yml.version 自动改写为懒猫仓镜像地址。
+    image: registry.lazycat.cloud/u34886459/itgo067/ohmwork:0.2.1
+    binds:
+      # Per-user learning progress (one small JSON per account)
+      - /lzcapp/var/ohmwork:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:80/healthz || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

@@ -1,0 +1,36 @@
+version: 1
+
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/ohmwork.lpk
+  target_arch: amd64
+
+update:
+  strategy: publish
+  allow_downgrade: false
+  # 版本来源：fork CI 推到 ghcr 的镜像 tag（0.2.1 → 0.2.1）
+  version_source:
+    type: image
+    image: ohmwork
+
+build:
+  run_buildscript: false
+
+images:
+  - id: ohmwork
+    target: service
+    service: web
+    source: ghcr.io/itgo067/ohmwork
+    channel: stable
+    # fork CI 推的是不带 v 前缀的 semver tag（0.2.2 / latest），latest 不会被匹配
+    tag_regex: '^\d+\.\d+\.\d+$'
+    delivery:
+      mode: lazycat
+
+stores:
+  official:
+    enabled: true
+    create_if_missing: true
+    skip_if_version_exists: true
